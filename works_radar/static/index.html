@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>作品雷达 · Works Radar</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <section id="gate" hidden>
+      <form id="login" class="gateBox">
+        <img src="/mark.svg" alt="" width="54" height="54" />
+        <h1>作品雷达</h1>
+        <p>输入这台服务器的面板密钥，查看你的作品库。</p>
+        <label
+          >面板密钥<input
+            type="password"
+            id="pass"
+            required
+            minlength="32"
+            maxlength="96"
+            autocomplete="current-password"
+        /></label>
+        <button class="primary" type="submit">进入作品库</button>
+        <small>仅限私有连接 · 密钥保存在服务器的数据目录中</small>
+      </form>
+    </section>
+    <div id="shell" hidden>
+      <header>
+        <div class="bar">
+          <div class="brand">
+            <img src="/mark.svg" alt="" width="37" height="37" /><strong>作品雷达</strong
+            ><span>Works Radar</span>
+          </div>
+          <div class="actions">
+            <span class="state" id="service"></span><button class="plain" id="logout">退出</button>
+          </div>
+        </div>
+      </header>
+      <div class="layout">
+        <aside>
+          <div class="edge">
+            <h2>我的订阅 <span id="total" class="counter"></span></h2>
+            <button class="round" id="new" aria-label="添加博主" title="添加博主">＋</button>
+          </div>
+          <div id="channels"></div>
+          <div id="storage">
+            <div class="edge"><span>视频存储</span><small id="usage"></small></div>
+            <progress id="meter" aria-label="视频保存配额"></progress><small id="free"></small>
+          </div>
+        </aside>
+        <main>
+          <section id="empty" hidden>
+            <img src="/mark.svg" alt="" width="69" height="69" />
+            <h1>从一个博主主页开始</h1>
+            <p>
+              粘贴主页或分享名片链接，建立首批作品目录。<br />以后每次检查都会保留新增、补录与缺口记录。
+            </p>
+            <button class="primary" id="first">＋ 添加第一个博主</button>
+          </section>
+          <section id="workspace" hidden>
+            <div class="heading">
+              <div>
+                <div class="name">
+                  <h1 id="person"></h1>
+                  <a class="external" id="profile" target="_blank" rel="noopener noreferrer">抖音主页 ↗</a>
+                </div>
+                <div id="sub" class="sub"></div>
+              </div>
+              <div class="actions">
+                <button id="settings">订阅设置</button><button id="check" class="primary">检查更新</button>
+              </div>
+            </div>
+            <div id="figures" class="stats"></div>
+            <div class="explain">
+              <span id="stopReason"></span><button id="proof" class="plain">核对记录 →</button>
+            </div>
+            <div class="timing" id="timing"></div>
+            <section class="panel">
+              <div class="toolrow">
+                <nav aria-label="作品导航">
+                  <button data-view="items" class="active">作品库</button
+                  ><button data-view="events">追更动态</button><button data-view="logs">同步记录</button>
+                </nav>
+                <div class="actions">
+                  <input
+                    id="filter"
+                    type="search"
+                    placeholder="搜发布说明、正文或 ID"
+                    aria-label="筛选作品"
+                    maxlength="160"
+                  /><button id="export">导出 ↓</button>
+                </div>
+              </div>
+              <div id="content"></div>
+              <footer id="paging" class="edge">
+                <small id="pageLabel"></small>
+                <div class="actions">
+                  <button id="prev">上一页</button><button id="next">下一页</button>
+                </div>
+              </footer>
+            </section>
+            <p class="fine">
+              主页计数与唯一链接数按本轮比较。可用独立清单和累计归档逐项比对。
+              <button class="plain" id="compare">对照清单 →</button>
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog id="edit">
+      <form id="editor">
+        <div class="edge">
+          <h2 id="editTitle">添加博主</h2>
+          <button type="button" data-close class="round" aria-label="关闭">×</button>
+        </div>
+        <label id="urlLabel"
+          >主页或分享名片<input name="url" placeholder="粘贴包含一个主页链接的分享文案" maxlength="5000"
+        /></label>
+        <label id="handleLabel"
+          >抖音号（选填，用于核对身份）<input name="handle" maxlength="64" placeholder="请填抖音号，非昵称"
+        /></label>
+        <div class="pair">
+          <label
+            >资料来源<select name="source">
+              <option value="mobile">公开分享页</option>
+              <option value="desktop">网页版作品区</option>
+              <option value="inbox">本机授权清单</option>
+              <option value="feed">授权 HTTPS 数据源</option>
+            </select></label
+          >
+          <label
+            >检查间隔（分钟）<input
+              type="number"
+              min="15"
+              max="10080"
+              step="1"
+              required
+              name="minutes"
+              value="360"
+          /></label>
+        </div>
+        <fieldset>
+          <legend>保存模式</legend>
+          <div class="choices">
+            <label><input type="radio" name="mode" value="text" checked />只存文案</label>
+            <label><input type="radio" name="mode" value="text_video" />文案＋视频</label>
+          </div>
+        </fieldset>
+        <div class="hint" id="rules"></div>
+        <label class="option"
+          ><input
+            type="checkbox"
+            name="consent"
+          />我有媒体处理权限，允许对新入库的视频提取语音，并按所选模式保存。</label
+        >
+        <label class="option" id="weeklyRow"
+          ><input type="checkbox" name="weekly" />每周尝试在公开网页版核对历史目录</label
+        >
+        <div id="recovery" class="hint" hidden></div>
+        <label class="option" id="pauseRow"><input type="checkbox" name="pause" />暂停检查这个博主</label>
+        <label class="option" id="mediaRow"><input type="checkbox" name="media_pause" />暂停处理媒体</label>
+        <div class="end">
+          <button type="button" data-close>取消</button
+          ><button type="submit" class="primary">保存订阅</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="detail">
+      <div class="inner">
+        <div class="edge">
+          <h2>作品详情</h2>
+          <button data-close class="round" aria-label="关闭">×</button>
+        </div>
+        <div id="description"></div>
+      </div>
+    </dialog>
+    <dialog id="compareSheet">
+      <div class="inner">
+        <div class="edge">
+          <h2>对照独立清单</h2>
+          <button data-close class="round" aria-label="关闭">×</button>
+        </div>
+        <p class="fine" id="compareOwner"></p>
+        <label>选择 UTF-8 文本文件<input type="file" accept=".txt,text/plain" id="listFile" /></label>
+        <div class="hint">
+          每行一个作品 ID 或标准作品链接，最多 150,000 行。仅在当前浏览器比对，不上传清单，不修改归档。
+        </div>
+        <div id="compareResult" aria-live="polite"></div>
+      </div>
+    </dialog>
+    <dialog id="exports">
+      <div class="inner">
+        <div class="edge">
+          <h2>导出作品</h2>
+          <button data-close class="round" aria-label="关闭">×</button>
+        </div>
+        <label
+          >导出范围<select id="exportScope">
+            <option value="all">累计入库</option>
+            <option value="updates">建库后发现的链接（含补录、待核）</option>
+            <option value="new">已确认的新作</option>
+            <option value="unknown">首次发现，发布时间待核</option>
+            <option value="backfill">旧作补录</option>
+            <option value="changed">文案有过变化</option>
+          </select></label
+        >
+        <p class="fine" id="exportHint"></p>
+        <div id="formats"></div>
+      </div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

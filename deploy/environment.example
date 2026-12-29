@@ -1,0 +1,10 @@
+# Optional. Store the real copy outside the source tree. Do not commit credentials.
+RADAR_QUOTA_MB=2048
+RADAR_MAX_FILE_MB=256
+RADAR_RESERVE_MB=2048
+RADAR_CHROME=/opt/google/chrome/chrome
+NODE_PATH=/opt/works-radar/runtime/browser/node_modules
+RADAR_MODEL=/opt/works-radar/runtime/sensevoice-int8
+RADAR_ASR_PYTHON=/opt/works-radar/runtime/voice/bin/python
+# RADAR_FEED_URL=https://your-approved-data-source.example/works
+# RADAR_FEED_TOKEN=

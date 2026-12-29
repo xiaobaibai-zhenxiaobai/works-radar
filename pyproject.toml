@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "works-radar"
+version = "0.1.0"
+description = "A self-hosted, evidence-aware archive for creator works"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "deploy/LICENSE-video-to-text.txt"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+works-radar = "works_radar.__main__:main"
+
+[tool.setuptools]
+packages = ["works_radar"]
+
+[tool.setuptools.package-data]
+works_radar = ["static/*", "*.cjs"]
+
+[tool.ruff]
+line-length = 108
+target-version = "py310"
+
+[tool.ruff.lint]
+extend-select = ["I"]

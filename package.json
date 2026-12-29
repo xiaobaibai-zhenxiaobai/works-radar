@@ -1,0 +1,9 @@
+{
+  "name": "works-radar-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional public profile renderer for Works Radar",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "1.62.1" }
+}

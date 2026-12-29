@@ -1,0 +1,46 @@
+{
+  "author": "sample_writer",
+  "handle": "example_only",
+  "nickname": "样例作者（虚构）",
+  "displayed": 3,
+  "pages": [
+    {
+      "items": [
+        {
+          "id": "1000000000000000001",
+          "author": "sample_writer",
+          "kind": "video",
+          "published": 1700000000,
+          "title": "虚构样例 · 给书架留一格空位",
+          "transcript": "这是获准提供的示例口播，用来练习导出和检索。",
+          "transcript_source": "manual",
+          "pinned": true
+        }
+      ],
+      "next": "page2",
+      "end": false
+    },
+    {
+      "items": [
+        {
+          "id": "1000000000000000002",
+          "author": "sample_writer",
+          "kind": "note",
+          "published": 1700001000,
+          "title": "虚构图文 · 窗边的阅读角",
+          "pinned": false
+        },
+        {
+          "id": "1000000000000000003",
+          "author": "sample_writer",
+          "kind": "video",
+          "published": 1690000000,
+          "title": "虚构的旧作补录 · 周末修理台",
+          "pinned": false
+        }
+      ],
+      "next": null,
+      "end": true
+    }
+  ]
+}
